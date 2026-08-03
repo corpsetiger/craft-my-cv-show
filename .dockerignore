@@ -1,0 +1,17 @@
+node_modules
+.git
+.gitignore
+.output
+dist
+dist-ssr
+.tanstack
+.nitro
+.wrangler
+.lovable
+*.log
+.env
+.env.*
+README.md
+.github
+Dockerfile
+.dockerignore

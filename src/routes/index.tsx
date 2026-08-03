@@ -4,6 +4,8 @@ import {
   Mail,
   Phone,
   ArrowRight,
+  ArrowUpRight,
+  ArrowUp,
   Code2,
   Database,
   GraduationCap,
@@ -36,6 +38,33 @@ const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
+];
+
+const contactChannels = [
+  {
+    label: "Email",
+    value: "aleviado.nomer@gmail.com",
+    action: "Send email",
+    href: "mailto:aleviado.nomer@gmail.com",
+    Icon: Mail,
+    external: false,
+  },
+  {
+    label: "Phone",
+    value: "+63 915-644-4396",
+    action: "Call now",
+    href: "tel:+639156444396",
+    Icon: Phone,
+    external: false,
+  },
+  {
+    label: "Facebook",
+    value: "facebook.com/nmraleviado",
+    action: "Visit profile",
+    href: "https://facebook.com/nmraleviado",
+    Icon: Facebook,
+    external: true,
+  },
 ];
 
 const skills = [

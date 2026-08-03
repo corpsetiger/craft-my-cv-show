@@ -194,9 +194,8 @@ function Portfolio() {
             </div>
           </div>
 
-          {/* Portrait card */}
-          <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-3xl border border-border bg-gradient-to-br from-surface via-background to-surface-2 p-10">
-            <div className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_30%_30%,color-mix(in_oklab,var(--primary)_8%,transparent),transparent_70%)]" />
+          {/* Portrait */}
+          <div className="relative mx-auto flex w-full max-w-md items-center justify-center py-10">
             <span className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/20">
               <Code2 className="h-5 w-5" />
             </span>

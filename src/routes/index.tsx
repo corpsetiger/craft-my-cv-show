@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Facebook, Mail, Phone, ArrowRight, Code2, Database, GraduationCap } from "lucide-react";
-import portrait from "@/assets/nomer-portrait.jpg.asset.json";
+import {
+  Facebook,
+  Mail,
+  Phone,
+  ArrowRight,
+  Code2,
+  Database,
+  GraduationCap,
+  Sparkles,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,6 +29,14 @@ export const Route = createFileRoute("/")({
   }),
   component: Portfolio,
 });
+
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
 
 const skills = [
   { label: "Languages", items: "PHP, JavaScript, TypeScript, SQL, Kotlin, Java" },
@@ -66,239 +82,291 @@ const experience = [
 
 function Portfolio() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10 md:py-16">
-      {/* Hero */}
-      <section className="grid gap-10 md:grid-cols-2 md:gap-14">
-        <div className="relative flex flex-col justify-end">
-          <div className="mb-8 h-9 w-9 rounded-md bg-primary" />
-          <h1 className="text-5xl font-bold leading-[0.95] sm:text-6xl">
-            Nomer
-            <br />
-            Aleviado.
-          </h1>
-          <div className="my-6 h-1 w-14 bg-primary" />
-          <div className="flex items-center gap-5 text-muted-foreground">
-            <a href="mailto:aleviado.nomer@gmail.com" aria-label="Email">
-              <Mail className="h-4 w-4 transition-colors hover:text-primary" />
-            </a>
-            <a href="tel:+639156444396" aria-label="Phone">
-              <Phone className="h-4 w-4 transition-colors hover:text-primary" />
-            </a>
-            <a
-              href="https://fb.com/nmraleviado"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-            >
-              <Facebook className="h-4 w-4 transition-colors hover:text-primary" />
-            </a>
-          </div>
-          <img
-            src={portrait.url}
-            alt="Portrait of Nomer Diolola Aleviado"
-            className="mt-8 w-full max-w-xs rounded-sm object-cover grayscale-[15%] md:mt-10 md:max-w-[15rem]"
-          />
-        </div>
-
-        <div className="md:pt-24">
-          <nav className="mb-12 flex gap-7 text-sm">
-            <a href="#about" className="border-b-2 border-primary pb-1 font-medium">
-              About
-            </a>
-            <a href="#works" className="pb-1 text-muted-foreground hover:text-foreground">
-              Works
-            </a>
-            <a href="#contact" className="pb-1 text-muted-foreground hover:text-foreground">
-              Contact
-            </a>
+    <div className="min-h-screen">
+      {/* Nav */}
+      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <a href="#top" className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-display text-xs font-bold text-primary-foreground">
+              NA
+            </span>
+            <span className="font-display text-sm font-bold tracking-tight">
+              Nomer Diolola Aleviado
+            </span>
+          </a>
+          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+            {navLinks.map((l) => (
+              <a key={l.href} href={l.href} className="transition-colors hover:text-primary">
+                {l.label}
+              </a>
+            ))}
           </nav>
-          <p className="eyebrow">Introduction</p>
-          <h2 className="mt-4 text-2xl font-medium leading-snug">
-            Full Stack Web Developer, based in Bataan, Philippines.
-          </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-            I build and maintain enterprise Human Resource Information Systems — payroll,
-            timekeeping, recruitment, records management and employee self-service — using Laravel,
-            React, TypeScript, MySQL and Docker.
-          </p>
-          <a href="#about" className="link-accent mt-7 inline-flex items-center gap-2 text-sm">
-            My story <ArrowRight className="h-4 w-4" />
+          <a
+            href="#contact"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Let's talk
           </a>
         </div>
-      </section>
+      </header>
 
-      {/* About / stats */}
-      <section id="about" className="mt-24 grid gap-12 bg-surface p-8 md:grid-cols-2 md:p-12">
-        <div>
-          <p className="eyebrow">About me</p>
-          <h3 className="mt-4 text-xl font-medium leading-snug">
-            Reliable, scalable software that improves how organizations actually work.
-          </h3>
-        </div>
-        <div>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            I enjoy solving complex technical challenges, integrating third-party systems,
-            optimizing database performance and delivering high-quality solutions through clean,
-            maintainable code. I am a collaborative team player committed to continuous learning and
-            adapting to new technologies.
-          </p>
-          <div className="mt-8 flex gap-12">
-            <div>
-              <p className="font-display text-3xl font-bold text-primary">7+</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Years in
-                <br />
-                IT & Development
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-3xl font-bold text-primary">4</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Government HRIS
-                <br />
-                Projects Delivered
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Roles */}
-      <section className="mt-6 grid gap-6 sm:grid-cols-3">
-        <div className="bg-primary p-7 text-primary-foreground">
-          <Code2 className="h-5 w-5" />
-          <p className="mt-14 font-display text-lg font-bold leading-tight">
-            Full Stack
-            <br />
-            Developer.
-          </p>
-          <p className="mt-1 text-xs opacity-70">Laravel · React</p>
-        </div>
-        <div className="bg-surface p-7">
-          <Database className="h-5 w-5 text-primary" />
-          <p className="mt-14 font-display text-lg font-bold leading-tight">
-            Database
-            <br />
-            Engineer.
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">MySQL · Design & Tuning</p>
-        </div>
-        <div className="bg-surface p-7">
-          <GraduationCap className="h-5 w-5 text-primary" />
-          <p className="mt-14 font-display text-lg font-bold leading-tight">
-            IT
-            <br />
-            Instructor.
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">DBMS · OOP · Web</p>
-        </div>
-      </section>
-
-      {/* Works */}
-      <section id="works" className="mt-24">
-        <p className="eyebrow">Selected works</p>
-        <h3 className="mt-4 text-2xl font-medium">Enterprise HRIS platforms.</h3>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {projects.map((p) => (
-            <div
-              key={p.name}
-              className="group border border-border bg-surface p-8 transition-colors hover:border-primary"
-            >
-              <p className="text-xs uppercase tracking-widest text-muted-foreground">{p.tag}</p>
-              <p className="mt-6 font-display text-xl font-bold">{p.name}</p>
-              <span className="mt-4 inline-block h-1 w-8 bg-primary transition-all group-hover:w-14" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section className="mt-24">
-        <p className="eyebrow">Experience</p>
-        <div className="mt-8 divide-y divide-border border-y border-border">
-          {experience.map((e) => (
-            <div key={e.role + e.period} className="grid gap-4 py-8 md:grid-cols-[1fr_2fr]">
-              <div>
-                <p className="font-display text-base font-bold">{e.role}</p>
-                <p className="mt-1 text-xs text-primary">{e.period}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium">{e.company}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{e.detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section className="mt-24">
-        <p className="eyebrow">Technical skills</p>
-        <div className="mt-8 grid gap-px bg-border sm:grid-cols-2">
-          {skills.map((s) => (
-            <div key={s.label} className="bg-background p-6">
-              <p className="text-xs uppercase tracking-widest text-primary">{s.label}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{s.items}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="mt-24">
-        <p className="eyebrow">Education</p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <div className="bg-surface p-8">
-            <p className="font-display text-base font-bold">
-              Master of Information Technology (12 units)
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">Bataan Peninsula State University</p>
-            <p className="mt-1 text-xs text-primary">2024 – 2025</p>
-          </div>
-          <div className="bg-surface p-8">
-            <p className="font-display text-base font-bold">
-              BS in Computer Science
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              EASTWOODS Professional College of Science and Technology
-            </p>
-            <p className="mt-1 text-xs text-primary">2018 – 2019</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="mt-24 bg-surface p-8 md:p-12">
-        <div className="grid gap-10 md:grid-cols-2">
+      {/* Hero */}
+      <section id="top" className="hero-grid relative overflow-hidden">
+        <div className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-primary/10 blur-[120px]" />
+        <div className="pointer-events-none absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-accent-blue/20 blur-[140px]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:min-h-[38rem] md:grid-cols-2 md:py-28">
           <div>
-            <p className="eyebrow">Contact</p>
-            <h3 className="mt-4 font-display text-2xl font-bold leading-tight">
-              Any type of query
-              <br />& discussion.
-            </h3>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+              <Sparkles className="h-4 w-4" /> Full Stack Developer
+            </p>
+            <h1 className="mt-5 font-display text-5xl font-bold leading-[1.05] sm:text-6xl">
+              Nomer Diolola
+              <br />
+              Aleviado
+            </h1>
+            <p className="mt-6 text-xl font-medium text-primary">
+              Full Stack PHP Developer / Web Developer
+            </p>
+            <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">
+              Full Stack PHP Developer building scalable, maintainable web software — from
+              enterprise HRIS modules to legacy system integrations — with Laravel, React, and
+              TypeScript.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                View work <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:border-primary"
+              >
+                Get in touch
+              </a>
+            </div>
+            <div className="mt-8 flex items-center gap-3">
+              {[
+                { href: "mailto:aleviado.nomer@gmail.com", label: "Email", Icon: Mail },
+                { href: "tel:+639156444396", label: "Phone", Icon: Phone },
+                { href: "https://fb.com/nmraleviado", label: "Facebook", Icon: Facebook },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="space-y-4 text-sm">
-            <a href="mailto:aleviado.nomer@gmail.com" className="link-accent block w-fit">
-              aleviado.nomer@gmail.com
-            </a>
-            <a href="tel:+639156444396" className="block text-muted-foreground">
-              +63 915-644-4396
-            </a>
-            <a
-              href="https://fb.com/nmraleviado"
-              target="_blank"
-              rel="noreferrer"
-              className="block text-muted-foreground hover:text-foreground"
-            >
-              fb.com/nmraleviado
-            </a>
+
+          {/* Monogram card */}
+          <div className="relative mx-auto aspect-square w-full max-w-md rounded-3xl border border-border bg-gradient-to-br from-surface via-background to-surface-2">
+            <span className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <Code2 className="h-5 w-5" />
+            </span>
+            <span className="absolute left-4 top-1/4 rounded-full bg-background px-4 py-1.5 text-xs font-medium shadow-lg">
+              Laravel
+            </span>
+            <span className="absolute right-2 top-[45%] rounded-full bg-background px-4 py-1.5 text-xs font-medium shadow-lg">
+              React
+            </span>
+            <span className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full bg-background px-4 py-1.5 text-xs font-medium shadow-lg">
+              TypeScript
+            </span>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="flex h-44 w-44 items-center justify-center rounded-full border border-primary/60 bg-background/40">
+                <span className="font-display text-5xl font-bold text-primary">NA</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <footer className="mt-12 pb-6 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Nomer Diolola Aleviado
-      </footer>
-    </main>
+      <main className="mx-auto max-w-6xl px-6 pb-16">
+        {/* About / stats */}
+        <section
+          id="about"
+          className="mt-24 grid gap-12 rounded-2xl border border-border bg-surface p-8 md:grid-cols-2 md:p-12"
+        >
+          <div>
+            <p className="eyebrow">About me</p>
+            <h2 className="mt-4 text-xl font-medium leading-snug">
+              Reliable, scalable software that improves how organizations actually work.
+            </h2>
+          </div>
+          <div>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              I enjoy solving complex technical challenges, integrating third-party systems,
+              optimizing database performance and delivering high-quality solutions through clean,
+              maintainable code. I am a collaborative team player committed to continuous learning
+              and adapting to new technologies.
+            </p>
+            <div className="mt-8 flex gap-12">
+              <div>
+                <p className="font-display text-3xl font-bold text-primary">7+</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Years in
+                  <br />
+                  IT & Development
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-3xl font-bold text-primary">4</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Government HRIS
+                  <br />
+                  Projects Delivered
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Roles */}
+        <section className="mt-6 grid gap-6 sm:grid-cols-3">
+          <div className="rounded-2xl bg-primary p-7 text-primary-foreground">
+            <Code2 className="h-5 w-5" />
+            <p className="mt-14 font-display text-lg font-bold leading-tight">
+              Full Stack
+              <br />
+              Developer.
+            </p>
+            <p className="mt-1 text-xs opacity-70">Laravel · React</p>
+          </div>
+          <div className="rounded-2xl border border-border bg-surface p-7">
+            <Database className="h-5 w-5 text-primary" />
+            <p className="mt-14 font-display text-lg font-bold leading-tight">
+              Database
+              <br />
+              Engineer.
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">MySQL · Design & Tuning</p>
+          </div>
+          <div className="rounded-2xl border border-border bg-surface p-7">
+            <GraduationCap className="h-5 w-5 text-primary" />
+            <p className="mt-14 font-display text-lg font-bold leading-tight">
+              IT
+              <br />
+              Instructor.
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">DBMS · OOP · Web</p>
+          </div>
+        </section>
+
+        {/* Works */}
+        <section id="projects" className="mt-24">
+          <p className="eyebrow">Selected works</p>
+          <h2 className="mt-4 text-2xl font-medium">Enterprise HRIS platforms.</h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {projects.map((p) => (
+              <div
+                key={p.name}
+                className="group rounded-2xl border border-border bg-surface p-8 transition-colors hover:border-primary"
+              >
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">{p.tag}</p>
+                <p className="mt-6 font-display text-xl font-bold">{p.name}</p>
+                <span className="mt-4 inline-block h-1 w-8 rounded-full bg-primary transition-all group-hover:w-14" />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className="mt-24">
+          <p className="eyebrow">Experience</p>
+          <div className="mt-8 divide-y divide-border border-y border-border">
+            {experience.map((e) => (
+              <div key={e.role + e.period} className="grid gap-4 py-8 md:grid-cols-[1fr_2fr]">
+                <div>
+                  <p className="font-display text-base font-bold">{e.role}</p>
+                  <p className="mt-1 text-xs text-primary">{e.period}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium">{e.company}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{e.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Skills */}
+        <section id="skills" className="mt-24">
+          <p className="eyebrow">Technical skills</p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {skills.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-border bg-surface p-6">
+                <p className="text-xs uppercase tracking-widest text-primary">{s.label}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{s.items}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Education */}
+        <section className="mt-24">
+          <p className="eyebrow">Education</p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-surface p-8">
+              <p className="font-display text-base font-bold">
+                Master of Information Technology (12 units)
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Bataan Peninsula State University
+              </p>
+              <p className="mt-1 text-xs text-primary">2024 – 2025</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-surface p-8">
+              <p className="font-display text-base font-bold">BS in Computer Science</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                EASTWOODS Professional College of Science and Technology
+              </p>
+              <p className="mt-1 text-xs text-primary">2018 – 2019</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section
+          id="contact"
+          className="mt-24 rounded-2xl border border-border bg-surface p-8 md:p-12"
+        >
+          <div className="grid gap-10 md:grid-cols-2">
+            <div>
+              <p className="eyebrow">Contact</p>
+              <h2 className="mt-4 font-display text-2xl font-bold leading-tight">
+                Any type of query
+                <br />& discussion.
+              </h2>
+            </div>
+            <div className="space-y-4 text-sm">
+              <a href="mailto:aleviado.nomer@gmail.com" className="link-accent block w-fit">
+                aleviado.nomer@gmail.com
+              </a>
+              <a href="tel:+639156444396" className="block text-muted-foreground">
+                +63 915-644-4396
+              </a>
+              <a
+                href="https://fb.com/nmraleviado"
+                target="_blank"
+                rel="noreferrer"
+                className="block text-muted-foreground hover:text-foreground"
+              >
+                fb.com/nmraleviado
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-12 pb-6 text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Nomer Diolola Aleviado
+        </footer>
+      </main>
+    </div>
   );
 }

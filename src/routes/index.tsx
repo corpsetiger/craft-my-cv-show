@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import portraitAsset from "@/assets/nomer-portrait.jpg.asset.json";
+import portraitAsset from "@/assets/nomer-portrait.jpg";
 import {
   Facebook,
   Mail,
@@ -201,7 +201,7 @@ function Portfolio() {
             </span>
             <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-primary/60 bg-background/40 shadow-2xl ring-4 ring-primary/10 sm:h-72 sm:w-72">
               <img
-                src={portraitAsset.url}
+                src={portraitAsset}
                 alt="Nomer Diolola Aleviado"
                 className="h-full w-full object-cover object-top"
               />

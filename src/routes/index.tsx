@@ -194,28 +194,18 @@ function Portfolio() {
             </div>
           </div>
 
-          {/* Monogram card */}
-          <div className="relative mx-auto aspect-square w-full max-w-md rounded-3xl border border-border bg-gradient-to-br from-surface via-background to-surface-2">
-            <span className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          {/* Portrait card */}
+          <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-3xl border border-border bg-gradient-to-br from-surface via-background to-surface-2 p-10">
+            <div className="pointer-events-none absolute inset-0 rounded-3xl bg-[radial-gradient(circle_at_30%_30%,color-mix(in_oklab,var(--primary)_8%,transparent),transparent_70%)]" />
+            <span className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/20">
               <Code2 className="h-5 w-5" />
             </span>
-            <span className="absolute left-4 top-1/4 rounded-full bg-background px-4 py-1.5 text-xs font-medium shadow-lg">
-              Laravel
-            </span>
-            <span className="absolute right-2 top-[45%] rounded-full bg-background px-4 py-1.5 text-xs font-medium shadow-lg">
-              React
-            </span>
-            <span className="absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full bg-background px-4 py-1.5 text-xs font-medium shadow-lg">
-              TypeScript
-            </span>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative h-52 w-52 overflow-hidden rounded-full border-2 border-primary/60 bg-background/40 shadow-2xl">
-                <img
-                  src={portraitAsset.url}
-                  alt="Nomer Diolola Aleviado"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
+            <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-primary/60 bg-background/40 shadow-2xl ring-4 ring-primary/10 sm:h-72 sm:w-72">
+              <img
+                src={portraitAsset.url}
+                alt="Nomer Diolola Aleviado"
+                className="h-full w-full object-cover object-top"
+              />
             </div>
           </div>
         </div>

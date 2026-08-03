@@ -96,7 +96,7 @@ function Portfolio() {
           <img
             src={portrait.url}
             alt="Portrait of Nomer Diolola Aleviado"
-            className="mt-8 w-full max-w-xs rounded-sm object-cover md:absolute md:bottom-0 md:right-[-4rem] md:mt-0 md:w-56"
+            className="mt-8 w-full max-w-xs rounded-sm object-cover grayscale-[15%] md:mt-10 md:max-w-[15rem]"
           />
         </div>
 

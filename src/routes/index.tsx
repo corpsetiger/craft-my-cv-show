@@ -1,3 +1,4 @@
+import { createFileRoute } from '@tanstack/react-router'
 import portraitAsset from "@/assets/nomer-portrait.jpg.asset.json";
 import {
   Facebook,

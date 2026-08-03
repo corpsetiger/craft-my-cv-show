@@ -331,42 +331,82 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Contact */}
-        <section
-          id="contact"
-          className="mt-24 rounded-2xl border border-border bg-surface p-8 md:p-12"
-        >
-          <div className="grid gap-10 md:grid-cols-2">
-            <div>
-              <p className="eyebrow">Contact</p>
-              <h2 className="mt-4 font-display text-2xl font-bold leading-tight">
-                Any type of query
-                <br />& discussion.
-              </h2>
-            </div>
-            <div className="space-y-4 text-sm">
-              <a href="mailto:aleviado.nomer@gmail.com" className="link-accent block w-fit">
-                aleviado.nomer@gmail.com
-              </a>
-              <a href="tel:+639156444396" className="block text-muted-foreground">
-                +63 915-644-4396
-              </a>
-              <a
-                href="https://fb.com/nmraleviado"
-                target="_blank"
-                rel="noreferrer"
-                className="block text-muted-foreground hover:text-foreground"
-              >
-                fb.com/nmraleviado
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <footer className="mt-12 pb-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Nomer Diolola Aleviado
-        </footer>
       </main>
+
+      {/* Contact */}
+      <section id="contact" className="border-t border-border/60 py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="eyebrow">Contact</p>
+          <h2 className="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">
+            Let's build something reliable
+          </h2>
+          <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
+            Open to Full Stack PHP / Web Developer roles and project work. Reach me through any
+            channel below.
+          </p>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {contactChannels.map(({ label, value, action, href, Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="group rounded-xl border border-border bg-surface p-6 transition-colors hover:border-primary"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" />
+                </div>
+                <p className="mt-8 text-xs uppercase tracking-widest text-muted-foreground">
+                  {label}
+                </p>
+                <p className="mt-1 text-sm font-medium">{value}</p>
+                <p className="mt-4 text-sm font-semibold text-primary">{action}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border/60">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-display text-xs font-bold text-primary-foreground">
+                NA
+              </span>
+              <span className="font-display text-sm font-bold">Nomer Diolola Aleviado</span>
+            </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Full Stack PHP Developer / Web Developer
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            {[
+              { href: "mailto:aleviado.nomer@gmail.com", label: "Email", Icon: Mail },
+              { href: "tel:+639156444396", label: "Phone", Icon: Phone },
+              { href: "https://facebook.com/nmraleviado", label: "Facebook", Icon: Facebook },
+              { href: "#top", label: "Back to top", Icon: ArrowUp },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="border-t border-border/60 py-6 text-center text-sm text-muted-foreground">
+          © {new Date().getFullYear()} Nomer Diolola Aleviado. All rights reserved.
+        </div>
+      </footer>
+
     </div>
   );
 }

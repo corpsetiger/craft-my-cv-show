@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import portraitAsset from "@/assets/nomer-portrait.jpg";
+import logoAsset from "@/assets/na-logo.png";
 import {
   Facebook,
   Mail,
@@ -80,10 +81,10 @@ const skills = [
 ];
 
 const projects = [
-  { name: "KSU HRIS", tag: "Payroll & Timekeeping" },
-  { name: "NCIP HRIS", tag: "Records Management" },
-  { name: "ARTA HRIS", tag: "Employee Self-Service" },
-  { name: "MGB HRIS", tag: "Recruitment Module" },
+  { name: "Kalinga State University HRIS", tag: "Payroll & Timekeeping" },
+  { name: "National Commission on Indigenous Peoples HRIS", tag: "Records Management" },
+  { name: "Anti-Red Tape Authority HRIS", tag: "Employee Self-Service" },
+  { name: "Mines and Geosciences Bureau HRIS", tag: "Recruitment Module" },
 ];
 
 const experience = [
@@ -117,9 +118,7 @@ function Portfolio() {
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a href="#top" className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-display text-xs font-bold text-primary-foreground">
-              NA
-            </span>
+            <img src={logoAsset} alt="Nomer Diolola Aleviado logo" className="h-8 w-auto" />
             <span className="font-display text-sm font-bold tracking-tight">
               Nomer Diolola Aleviado
             </span>
@@ -219,7 +218,7 @@ function Portfolio() {
           <div>
             <p className="eyebrow">About me</p>
             <h2 className="mt-4 text-xl font-medium leading-snug">
-              Reliable, scalable software that improves how organizations actually work.
+              Building modern web applications and HRIS solutions through clean code, thoughtful design, and practical problem-solving.
             </h2>
           </div>
           <div>
@@ -398,14 +397,12 @@ function Portfolio() {
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-display text-xs font-bold text-primary-foreground">
-                NA
-              </span>
-              <span className="font-display text-sm font-bold">Nomer Diolola Aleviado</span>
+              <img src={logoAsset} alt="Nomer Diolola Aleviado logo" className="h-25 w-auto" />
+              {/* <span className="font-display text-sm font-bold">Nomer Diolola Aleviado</span> */}
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">
+            {/* <p className="mt-4 text-sm text-muted-foreground">
               Full Stack PHP Developer / Web Developer
-            </p>
+            </p> */}
           </div>
           <div className="flex items-center gap-3">
             {[

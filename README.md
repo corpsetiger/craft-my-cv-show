@@ -1,24 +1,5 @@
-# Your Awesome Portfolio
+I am a Full Stack PHP Developer with extensive experience in designing, developing, implementing, and maintaining enterprise-level Human Resource Information Systems (HRIS). My technical expertise includes developing and enhancing key system modules such as payroll, timekeeping, recruitment, records management, and employee self-service applications.
 
-help me create a portfolio that a little looks like this. i will provide my cv so you can full the details from there. . if possible do it in reactjs if possible.
+I have hands-on experience working with modern technologies and development tools, including Laravel, React.js, TypeScript, MySQL, Docker, and RESTful APIs, while also providing support and enhancements for legacy applications. My experience extends to system integration, database optimization, application maintenance, and the development of scalable software solutions.
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a901971b-4e73-44e8-a552-7f5f816c1c39).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+I am committed to building reliable, efficient, and user-friendly applications that streamline business processes and improve organizational operations. I take a proactive approach to solving complex technical challenges, writing clean and maintainable code, and delivering high-quality software solutions. As a collaborative and adaptable professional, I value continuous learning and strive to keep pace with emerging technologies and industry best practices.
